@@ -2,6 +2,7 @@
 , stdenv
 , buildNpmPackage
 , electron
+, nodejs_24
 
 , makeDesktopItem
 , copyDesktopItems
@@ -10,7 +11,7 @@
 
 let
   pname = "nixos-manager";
-  version = "1.9.2";
+  version = "1.9.3";
 
   desktopItem = makeDesktopItem {
     name = pname;
@@ -28,7 +29,11 @@ in buildNpmPackage {
 
   src = ./.;
 
-  npmDepsHash = "sha256-CAUuAaFvF35ZLw81SKDXWveOUQINxq5zP8xj3EqwNeo=";
+  # Node 26 exposes an undefined global localStorage, which vitest does not
+  # override with jsdom's, so the jsdom tests fail in the sandbox.
+  nodejs = nodejs_24;
+
+  npmDepsHash = "sha256-5mBAvG6zERw0GnReeUn/Yi8xncSUIPMGBROEATM7QC4=";
 
   nativeBuildInputs = [
     copyDesktopItems

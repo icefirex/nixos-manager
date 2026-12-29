@@ -1,6 +1,6 @@
 {
   "name": "nixos-manager",
-  "version": "1.9.2",
+  "version": "1.9.3",
   "description": "A beautiful GUI for managing NixOS configurations",
   "author": "icefirex",
   "repository": {
